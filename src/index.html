@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>简易电商 - 首页</title>
+
+    <!-- 引入样式 -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <!-- 产品数据与主脚本 -->
+    <script src="js/products.js"></script>
+    <script src="js/main.js" defer></script>
+
+    <style>
+        /* 搜索框样式 */
+        .search-bar {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .search-bar input {
+            width: 300px;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .search-bar button {
+            padding: 8px 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .search-bar button:hover {
+            background-color: #c0d7ff;
+        }
+    </style>
+</head>
+
+<body>
+<!-- 顶部导航 -->
+<header class="site-header">
+    <di class="container header-inner">
+        <div class="logo">
+            <a href="index.html">MyShop</a>
+        </div>
+        <nav class="nav">
+            <a href="index.html">首页</a>
+            <a href="cart.html" class="cart-link">购物车 <span id="cart-count" class="badge">0</span></a>
+        </nav>
+    </di>
+</header>
+
+<!-- 主体 -->
+<main class="container">
+
+    <!-- 搜索框 -->
+    <!-- ////////// 扩展功能开始：搜索框 ////////// -->
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="搜索商品...">
+        <button id="searchBtn">搜索</button>
+    </div>
+    <!-- ////////// 扩展功能结束 ////////// -->
+
+    <!-- 商品展示区 -->
+    <section class="products-section">
+        <h2>商品展示</h2>
+        <div id="product-grid" class="product-grid">
+            <!-- JS 会动态渲染商品卡片 -->
+        </div>
+    </section>
+
+    <!-- 添加商品表单 -->
+    <!-- ////////// 扩展功能开始：添加商品表单 ////////// -->
+    <section id="add-product-section">
+        <h3>添加新商品</h3>
+        <form id="add-product-form">
+            <label>商品名称：</label>
+            <input type="text" id="newName" required><br>
+
+            <label>价格：</label>
+            <input type="number" id="newPrice" required min="0"><br>
+
+            <label>图片地址：</label>
+            <input type="text" id="newImage" placeholder="https://..."><br>
+
+            <label>商品描述：</label>
+            <input type="text" id="newDesc"><br>
+
+            <button type="submit">添加商品</button>
+        </form>
+    </section>
+    <!-- ////////// 扩展功能结束 ////////// -->
+
+</main>
+
+<!-- 页脚 -->
+<footer class="site-footer">
+    <div class="container">&copy; 2025 MyShop 简易电商示例</div>
+</footer>
+</body>
+</html>

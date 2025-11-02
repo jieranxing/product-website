@@ -1,0 +1,108 @@
+/* 通用重置与变量 */
+:root{
+    --primary: #2b8ad6;
+    --muted: #666;
+    --bg: #f5f7fb;
+    --card: #ffffff;
+}
+
+* { box-sizing: border-box; }
+body {
+    margin: 0; font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans","Microsoft Yahei",sans-serif;
+    background: var(--bg); color: #222; line-height:1.5;
+}
+
+/* 布局容器 */
+.container { max-width: 1100px; margin: 0 auto; padding: 16px; }
+
+/* header */
+.site-header { background:#fff; box-shadow: 0 1px 4px rgba(0,0,0,0.06); position: sticky; top:0; z-index:10; }
+.header-inner { display:flex; justify-content:space-between; align-items:center; padding:12px 0; }
+.logo a { font-size: 1.4rem; font-weight:700; color:var(--primary); text-decoration:none; }
+.nav a { margin-left: 12px; color:var(--muted); text-decoration:none; }
+.badge { background:var(--primary); color:#fff; border-radius:10px; padding:2px 8px; font-size:0.8rem; margin-left:6px; }
+
+/* hero */
+.hero { background:#fff; padding:24px; border-radius:8px; margin:18px 0; box-shadow: 0 1px 6px rgba(0,0,0,0.03); }
+.hero h1 { margin:0 0 6px 0; font-size:1.6rem; }
+.hero p { margin:0; color:var(--muted); }
+
+/* product grid */
+.product-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:16px; }
+.card { background:var(--card); border-radius:8px; padding:12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); display:flex; flex-direction:column; }
+.card img { width:100%; height:160px; object-fit:cover; border-radius:6px; }
+.card .info { padding:8px 0; flex:1; display:flex; flex-direction:column; }
+.card .title { font-weight:600; margin-bottom:6px; }
+.card .price { color:var(--primary); font-size:1.1rem; margin-bottom:8px; }
+.card .actions { display:flex; justify-content:space-between; gap:8px; align-items:center; }
+
+/* 按钮 */
+.btn { padding:8px 12px; border-radius:6px; border:0; cursor:pointer; font-weight:600; }
+.btn-primary { background:var(--primary); color:#fff; }
+.btn-light { background:#f1f5f9; color:#333; }
+.btn-danger { background:#ff6b6b; color:white; }
+
+/* 详情页 */
+.product-detail { background:#fff; padding:16px; border-radius:8px; margin:18px 0; box-shadow: 0 1px 6px rgba(0,0,0,0.03); display:grid; grid-template-columns: 1fr 1fr; gap:20px; align-items:start; }
+.product-detail img { width:100%; border-radius:8px; }
+.qty-control { display:flex; align-items:center; gap:8px; margin-top:10px; }
+.qty-control button { width:36px; height:36px; border-radius:6px; }
+
+/* 购物车列表 */
+.cart-list { background:#fff; border-radius:8px; padding:12px; box-shadow: 0 1px 6px rgba(0,0,0,0.03); margin-bottom:12px; }
+.cart-item { display:flex; gap:12px; align-items:center; padding:8px 0; border-bottom:1px dashed #eee; }
+.cart-item:last-child { border-bottom: none; }
+.cart-item img { width:80px; height:80px; object-fit:cover; border-radius:6px; }
+
+/* cart actions */
+.cart-actions { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:12px; flex-wrap:wrap; }
+.cart-summary { font-size:1.2rem; font-weight:700; color:var(--primary); }
+/* ////////// 扩展功能开始：搜索框样式 ////////// */
+.search-bar {
+    text-align: center;
+    margin: 20px 0;
+}
+.search-bar input {
+    width: 300px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+.search-bar button {
+    padding: 8px 15px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.search-bar button:hover {
+    background-color: #218838;
+}
+/* ////////// 扩展功能结束 ////////// */
+
+/* 响应式 */
+@media (max-width:800px) {
+    .product-detail { grid-template-columns: 1fr; }
+    .header-inner { flex-direction:column; align-items:flex-start; gap:8px; }
+}
+
+/* 提示框样式 */
+.error-msg, .success-msg {
+    position: fixed;
+    left: 50%;
+    top: 20%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    border-radius: 8px;
+    color: #fff;
+    display: none;
+    z-index: 9999;
+    font-size: 16px;
+}
+.error-msg {
+    background-color: #e74c3c;
+}
+.success-msg {
+    background-color: #2ecc71;
+}

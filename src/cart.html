@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>简易电商 - 购物车</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/cart.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <div class="logo"><a href="index.html">MyShop</a></div>
+        <nav class="nav">
+            <a href="index.html">首页</a>
+            <a href="cart.html" class="cart-link">购物车 <span id="cart-count" class="badge">0</span></a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <section class="cart-section">
+        <h2>购物车</h2>
+        <div id="cart-list" class="cart-list">
+            <!-- JS 渲染购物车商品 -->
+        </div>
+
+        <div class="cart-actions">
+            <div class="cart-summary">
+                <span>总金额：¥<strong id="cart-total">0.00</strong></span>
+            </div>
+            <div class="cart-buttons">
+                <button id="clear-cart" class="btn btn-danger">清空购物车</button>
+                <button id="checkout" class="btn btn-primary">结算（示例）</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">&copy; 2025 MyShop</div>
+</footer>
+</body>
+</html>
